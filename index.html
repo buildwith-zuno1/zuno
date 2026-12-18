@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ZUNO — Learn Smarter. Go Further.</title>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+:root {
+    --dark: #101B2D;
+    --lime: #C8F169;
+    --cream: #F8F8F0;
+    --white: #FFFFFF;
+    --muted: #9AA5B5;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--cream);
+    color: var(--dark);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+/* NAVIGATION */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: var(--cream);
+}
+
+.logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 31px;
+    font-weight: 700;
+    letter-spacing: -2px;
+}
+
+.logo span {
+    color: #86B82F;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.login {
+    color: var(--dark);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.nav-button {
+    background: var(--dark);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* HERO */
+
+.hero {
+    background: var(--dark);
+    color: white;
+    padding: 85px 8% 95px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-content {
+    max-width: 680px;
+    position: relative;
+    z-index: 2;
+}
+
+.eyebrow {
+    display: inline-block;
+    color: var(--lime);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 27px;
+}
+
+.hero h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(48px, 8vw, 83px);
+    line-height: 1.03;
+    letter-spacing: -5px;
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    color: var(--lime);
+}
+
+.hero p {
+    color: #B5C0CE;
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 490px;
+    margin-bottom: 32px;
+}
+
+.hero-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    background: var(--lime);
+    color: var(--dark);
+    text-decoration: none;
+    padding: 17px 24px;
+    border-radius: 12px;
+    font-weight: 800;
+    transition: 0.25s;
+}
+
+.hero-button:hover {
+    transform: translateY(-4px);
+}
+
+.arrow {
+    font-size: 20px;
+}
+
+.hero-decoration {
+    position: absolute;
+    width: 360px;
+    height: 360px;
+    border: 1px solid rgba(200,241,105,0.2);
+    border-radius: 50%;
+    right: -60px;
+    top: 80px;
+}
+
+.hero-decoration::before {
+    content: "";
+    position: absolute;
+    width: 240px;
+    height: 240px;
+    border: 1px solid rgba(200,241,105,0.35);
+    border-radius: 50%;
+    top: 60px;
+    left: 60px;
+}
+
+.hero-decoration::after {
+    content: "Z";
+    position: absolute;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 190px;
+    font-weight: 700;
+    color: var(--lime);
+    top: 45px;
+    left: 105px;
+}
+
+/* INTRO STRIP */
+
+.intro {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px 8%;
+    border-bottom: 1px solid #E5E7DC;
+    gap: 20px;
+}
+
+.intro strong {
+    font-size: 14px;
+}
+
+.intro span {
+    color: #758092;
+    font-size: 13px;
+}
+
+/* FEATURES */
+
+.features {
+    padding: 90px 8%;
+}
+
+.section-label {
+    color: #729F2C;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.section-heading {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(32px, 5vw, 49px);
+    letter-spacing: -2px;
+    max-width: 570px;
+    margin-bottom: 15px;
+}
+
+.section-description {
+    color: #758092;
+    line-height: 1.7;
+    max-width: 480px;
+    margin-bottom: 40px;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.card {
+    padding: 30px;
+    border-radius: 19px;
+    min-height: 220px;
+    transition: 0.25s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card:nth-child(1) {
+    background: #E6F4C9;
+}
+
+.card:nth-child(2) {
+    background: #E8E8FF;
+}
+
+.card:nth-child(3) {
+    background: #FFE8D8;
+}
+
+.card:nth-child(4) {
+    background: #DDF1F0;
+}
+
+.card-icon {
+    font-size: 30px;
+    margin-bottom: 30px;
+}
+
+.card h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #596477;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* CTA */
+
+.cta {
+    margin: 0 8% 80px;
+    background: var(--lime);
+    padding: 55px 35px;
+    border-radius: 22px;
+    text-align: center;
+}
+
+.cta h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(30px, 5vw, 45px);
+    letter-spacing: -2px;
+    margin-bottom: 13px;
+}
+
+.cta p {
+    color: #46552E;
+    margin-bottom: 25px;
+    line-height: 1.7;
+}
+
+.cta-button {
+    display: inline-block;
+    background: var(--dark);
+    color: white;
+    padding: 16px 25px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+/* FOOTER */
+
+footer {
+    background: var(--dark);
+    color: white;
+    padding: 35px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+footer .logo {
+    color: white;
+}
+
+footer p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* MOBILE */
+
+@media(max-width: 650px) {
+
+    header {
+        padding: 19px 6%;
+    }
+
+    .logo {
+        font-size: 27px;
+    }
+
+    .nav-right {
+        gap: 14px;
+    }
+
+    .nav-button {
+        padding: 11px 15px;
+        font-size: 12px;
+    }
+
+    .hero {
+        padding: 75px 7% 85px;
+    }
+
+    .hero h1 {
+        font-size: 55px;
+        letter-spacing: -3px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .hero-decoration {
+        opacity: 0.12;
+        right: -180px;
+        top: 100px;
+    }
+
+    .intro {
+        padding: 23px 7%;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .features {
+        padding: 70px 7%;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        min-height: 190px;
+    }
+
+    .cta {
+        margin: 0 6% 60px;
+        padding: 45px 22px;
+    }
+
+    footer {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 35px 7%;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">zuno<span>.</span></div>
+
+    <div class="nav-right">
+        <a href="login.html" class="login">Log in</a>
+        <a href="signup.html" class="nav-button">Get Started</a>
+    </div>
+
+</header>
+
+
+<section class="hero">
+
+    <div class="hero-decoration"></div>
+
+    <div class="hero-content">
+
+        <div class="eyebrow">
+            A NEW WAY TO LEARN
+        </div>
+
+        <h1>
+            Your mind.<br>
+            Your future.<br>
+            <span>Your ZUNO.</span>
+        </h1>
+
+        <p>
+            Learning should make you curious, not confused.
+            Explore subjects, understand difficult ideas,
+            test your knowledge and discover what you're capable of.
+        </p>
+
+        <a href="signup.html" class="hero-button">
+            Start your journey
+            <span class="arrow">↗</span>
+        </a>
+
+    </div>
+
+</section>
+
+
+<section class="intro">
+
+    <strong>BUILT FOR CURIOUS MINDS.</strong>
+
+    <span>Understand more. Discover more. Become more.</span>
+
+</section>
+
+
+<section class="features">
+
+    <div class="section-label">
+        THE ZUNO EXPERIENCE
+    </div>
+
+    <h2 class="section-heading">
+        Not just another place to study.
+    </h2>
+
+    <p class="section-description">
+        A learning space designed to help you understand,
+        remember and grow — one topic at a time.
+    </p>
+
+
+    <div class="feature-grid">
+
+        <div class="card">
+
+            <div class="card-icon">🧠</div>
+
+            <h3>Understand everything</h3>
+
+            <p>
+                Get clear explanations of difficult topics
+                with an AI learning assistant.
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-icon">✍️</div>
+
+            <h3>Think for yourself</h3>
+
+            <p>
+                Write personal notes, capture ideas
+                and build your own knowledge library.
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-icon">⚡</div>
+
+            <h3>Challenge your brain</h3>
+
+            <p>
+                Put your knowledge to the test with
+                quizzes and interactive exercises.
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-icon">📈</div>
+
+            <h3>See your progress</h3>
+
+            <p>
+                Track your learning journey,
+                build consistency and celebrate improvements.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="cta">
+
+    <h2>Ready to think bigger?</h2>
+
+    <p>
+        Your next learning breakthrough could start today.
+    </p>
+
+    <a href="signup.html" class="cta-button">
+        Explore ZUNO ↗
+    </a>
+
+</section>
+
+
+<footer>
+
+    <div class="logo">zuno<span>.</span></div>
+
+    <p>© 2026 ZUNO. Learn smarter. Go further.</p>
+
+</footer>
+
+</body>
+</html>

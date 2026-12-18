@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZUNO | Sign Up</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial;background:#f4f6ff;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.container{background:white;width:100%;max-width:430px;padding:30px 25px;border-radius:18px;box-shadow:0 10px 35px #00000012}
+.logo{text-align:center;color:#4338ca;font-size:27px;font-weight:bold;margin-bottom:20px}
+h1{text-align:center;color:#172554;font-size:26px}
+.subtitle{text-align:center;color:#64748b;font-size:14px;margin:10px 0 25px}
+label{display:block;font-size:14px;font-weight:bold;color:#334155;margin-bottom:7px}
+input,select{width:100%;padding:13px;border:1px solid #dbe2ef;border-radius:9px;margin-bottom:16px;font-size:15px;background:white}
+button{width:100%;padding:15px;background:#4338ca;color:white;border:0;border-radius:9px;font-size:16px;font-weight:bold}
+button:disabled{opacity:.6}
+#message{display:none;margin-top:12px;padding:10px;border-radius:8px;font-size:12px;line-height:1.5}
+.success{display:block!important;background:#dcfce7;color:#166534}
+.error{display:block!important;background:#fee2e2;color:#991b1b}
+.login{text-align:center;margin-top:20px;font-size:14px;color:#64748b}
+a{color:#4338ca;font-weight:bold;text-decoration:none}
+</style>
+</head>
+<body>
+
+<div class="container">
+<div class="logo">ZUNO</div>
+<h1>Create Account</h1>
+<p class="subtitle">Let's build your learning journey.</p>
+
+<form id="signupForm">
+<label>Full Name</label>
+<input id="name" placeholder="Enter your full name" required>
+
+<label>Email Address</label>
+<input id="email" type="email" placeholder="Enter your email" required>
+
+<label>Create Password</label>
+<input id="password" type="password" minlength="8" placeholder="Minimum 8 characters" required>
+
+<label>Country</label>
+<select id="country" required>
+<option value="">Select your country</option>
+<option>Nigeria</option>
+<option>Ghana</option>
+<option>Kenya</option>
+<option>Other</option>
+</select>
+
+<label>School Level</label>
+<select id="level" required>
+<option value="">Select your class</option>
+<option>JSS1</option><option>JSS2</option><option>JSS3</option>
+<option>SS1</option><option>SS2</option><option>SS3</option>
+</select>
+
+<button id="btn">Create My Account</button>
+<div id="message" role="status"></div>
+</form>
+
+<p class="login">Already have an account? <a href="login.html">Log in</a></p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const db=supabase.createClient(
+"https://noznhgcyvfnacbvgmrcc.supabase.co",
+"sb_publishable_oE2ghYafo8jTigi89oa2SQ_qAoUIki_"
+);
+
+const form=document.getElementById("signupForm");
+const btn=document.getElementById("btn");
+const msg=document.getElementById("message");
+
+function show(text,type){
+msg.textContent=text;
+msg.className=type;
+}
+
+form.addEventListener("submit",async e=>{
+e.preventDefault();
+btn.disabled=true;
+btn.textContent="Creating account...";
+msg.className="";
+
+try{
+const {data,error}=await db.auth.signUp({
+email:document.getElementById("email").value.trim(),
+password:document.getElementById("password").value,
+options:{
+emailRedirectTo:window.location.origin+"/login.html",
+data:{
+full_name:document.getElementById("name").value.trim(),
+country:document.getElementById("country").value,
+school_level:document.getElementById("level").value
+}
+}
+});
+
+if(error) throw error;
+
+if(data.session){
+show("Account created! Opening ZUNO...","success");
+setTimeout(()=>location.href="dashboard.html",1000);
+}else{
+show("Account created! Check your email and confirm your address before logging in.","success");
+form.reset();
+}
+
+}catch(error){
+const limited=/rate limit|email rate|over_email_send_rate_limit/i.test(error.message);
+
+show(limited?
+"Email limit reached. Please come back in an hour to try again.":
+error.message,"error");
+
+}finally{
+btn.disabled=false;
+btn.textContent="Create My Account";
+}
+});
+</script>
+</body>
+</html>

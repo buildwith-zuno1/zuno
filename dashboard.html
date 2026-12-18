@@ -1,0 +1,2691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZUNO | Dashboard</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+:root{
+--bg:#080f1e;
+--card:#121d30;
+--lime:#c8f169;
+--white:#f5f7f0;
+--muted:#8995aa;
+--border:#26334a;
+--input-bg:#080f1e;
+--item-bg:#1b2940;
+--footer-bg:#101a2b;
+--calc-bg:#0b1425;
+--calc-display:#18263b;
+--danger-bg:#39202a;
+--danger-text:#ff9aab;
+--transition:.2s;
+}
+
+body.light-mode{
+--bg:#f4f6f2;
+--card:#fff;
+--lime:#9acb38;
+--white:#18251d;
+--muted:#718071;
+--border:#dfe6da;
+--input-bg:#f7f9f5;
+--item-bg:#f0f4ec;
+--footer-bg:#fff;
+--calc-bg:#edf1e9;
+--calc-display:#fff;
+--danger-bg:#fff0f1;
+--danger-text:#c44b61;
+}
+
+body.high-contrast{--border:#8995aa}
+body.large-text{font-size:18px}
+
+body.reduce-motion *,
+body.reduce-motion *:before,
+body.reduce-motion *:after{
+animation:none!important;
+transition:none!important;
+scroll-behavior:auto!important;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+html{scroll-behavior:smooth}
+
+body{
+background:var(--bg);
+color:var(--white);
+font-family:'DM Sans',sans-serif;
+padding:25px 18px 100px;
+transition:background var(--transition),color var(--transition);
+}
+
+.container{max-width:650px;margin:auto}
+
+button{cursor:pointer;font-family:inherit}
+input,textarea,select{font-family:inherit}
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:35px;
+}
+
+.logo{
+font-family:'Space Grotesk',sans-serif;
+font-size:30px;
+font-weight:700;
+color:var(--lime);
+}
+
+.profile{
+background:var(--card);
+border:1px solid var(--border);
+padding:10px 14px;
+border-radius:30px;
+font-size:13px;
+color:var(--white);
+cursor:pointer;
+}
+
+.welcome{margin-bottom:25px}
+.welcome small{
+color:var(--lime);
+font-weight:700;
+letter-spacing:1px;
+text-transform:uppercase;
+}
+
+.welcome h1{
+font-family:'Space Grotesk',sans-serif;
+font-size:30px;
+margin:8px 0;
+overflow-wrap:anywhere;
+}
+
+.welcome p,.panel-description{
+color:var(--muted);
+font-size:14px;
+}
+
+.streak{
+background:linear-gradient(120deg,#263b36,#172b2b);
+border:1px solid #415c45;
+padding:20px;
+border-radius:18px;
+margin-bottom:32px;
+}
+
+.streak h3{
+color:#c8f169;
+font-size:15px;
+margin-bottom:8px;
+}
+
+.streak p{
+font-size:13px;
+color:#c0cbbd;
+line-height:1.6;
+}
+
+.section{margin-bottom:35px}
+
+.section-heading{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:15px;
+}
+
+.section-heading h2,.panel-heading h2{
+font-family:'Space Grotesk',sans-serif;
+font-size:20px;
+}
+
+.section-heading span{
+font-size:12px;
+color:var(--muted);
+}
+
+.subject-form,.topic-form{
+display:flex;
+gap:9px;
+margin-bottom:15px;
+}
+
+.subject-form input,.topic-form input{
+flex:1;
+min-width:0;
+background:var(--input-bg);
+border:1px solid var(--border);
+border-radius:12px;
+padding:14px;
+color:var(--white);
+font-size:14px;
+outline:none;
+}
+
+.subject-form input:focus,.topic-form input:focus{
+border-color:var(--lime);
+}
+
+.subject-form button,.topic-form button{
+background:var(--lime);
+color:#101a12;
+border:none;
+border-radius:12px;
+padding:0 15px;
+font-weight:800;
+}
+
+.subject-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:12px;
+}
+
+.empty-state{
+grid-column:1/-1;
+background:var(--card);
+border:1px dashed var(--border);
+border-radius:16px;
+padding:28px 15px;
+text-align:center;
+}
+
+.empty-state .icon{
+font-size:30px;
+margin-bottom:12px;
+}
+
+.empty-state h3{
+font-size:15px;
+margin-bottom:7px;
+}
+
+.empty-state p{
+color:var(--muted);
+font-size:12px;
+line-height:1.6;
+}
+
+.subject-card,.tool-card,.progress-card{
+background:var(--card);
+border:1px solid var(--border);
+border-radius:16px;
+}
+
+.subject-card{
+padding:18px 14px;
+min-width:0;
+}
+
+.subject-card .icon,.tool-card .icon{
+font-size:25px;
+margin-bottom:13px;
+}
+
+.subject-card h3{
+font-size:14px;
+overflow-wrap:anywhere;
+}
+
+.subject-card p{
+color:var(--muted);
+font-size:11px;
+margin-top:6px;
+}
+
+.card-actions{
+display:flex;
+gap:7px;
+margin-top:13px;
+}
+
+.open-button{
+flex:1;
+background:var(--lime);
+color:#101a12;
+border:none;
+border-radius:8px;
+padding:9px 5px;
+font-weight:800;
+font-size:11px;
+}
+
+.delete-button{
+background:var(--danger-bg);
+color:var(--danger-text);
+border:1px solid var(--border);
+border-radius:8px;
+padding:9px;
+font-size:11px;
+}
+
+.panel{
+display:none;
+background:var(--card);
+border:1px solid var(--border);
+border-radius:18px;
+padding:20px;
+margin-top:20px;
+}
+
+.panel.show{display:block}
+
+.panel-heading{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+margin-bottom:18px;
+}
+
+.panel-heading h2{overflow-wrap:anywhere}
+
+.back-button{
+background:var(--item-bg);
+color:var(--white);
+border:1px solid var(--border);
+border-radius:8px;
+padding:9px 12px;
+}
+
+.panel-description{
+margin-bottom:15px;
+line-height:1.6;
+}
+
+.item-list{
+display:flex;
+flex-direction:column;
+gap:10px;
+}
+
+.list-item{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+background:var(--item-bg);
+border:1px solid var(--border);
+border-radius:11px;
+padding:13px;
+}
+
+.list-item span{
+font-size:13px;
+overflow-wrap:anywhere;
+white-space:pre-wrap;
+}
+
+.empty-message{
+color:var(--muted);
+font-size:13px;
+text-align:center;
+padding:20px 5px;
+border:1px dashed var(--border);
+border-radius:12px;
+}
+
+.delete-item{
+background:transparent;
+border:none;
+color:var(--danger-text);
+font-size:12px;
+padding:5px;
+flex-shrink:0;
+}
+
+.topic-complete{
+background:var(--item-bg);
+border:1px solid var(--border);
+color:var(--lime);
+border-radius:8px;
+padding:8px;
+font-size:11px;
+flex-shrink:0;
+}
+
+.topic-complete.done{
+background:var(--lime);
+color:#101a12;
+}
+
+.topic-name.completed{color:var(--lime)}
+
+.tools-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:12px;
+}
+
+.tool-card{
+padding:20px 15px;
+cursor:pointer;
+}
+
+.tool-card h3{
+font-size:15px;
+margin-bottom:6px;
+}
+
+.tool-card p{
+color:var(--muted);
+font-size:12px;
+line-height:1.5;
+}
+
+.ai-card{
+background:linear-gradient(130deg,#28234b,#171e3c);
+border:1px solid #51468a;
+padding:22px;
+border-radius:18px;
+margin-bottom:30px;
+}
+
+.ai-card .tag{
+color:#c4b5ff;
+font-size:11px;
+font-weight:800;
+letter-spacing:1px;
+}
+
+.ai-card h2{
+font-family:'Space Grotesk',sans-serif;
+font-size:21px;
+margin:10px 0;
+color:white;
+}
+
+.ai-card p{
+color:#c2bfd8;
+font-size:13px;
+line-height:1.6;
+margin-bottom:16px;
+}
+
+.ai-card button{
+background:#c4b5ff;
+color:#17132b;
+border:none;
+border-radius:10px;
+padding:12px 17px;
+font-weight:800;
+}
+
+.progress-card{
+padding:20px;
+}
+
+.progress-card h3{
+margin-bottom:12px;
+font-size:16px;
+}
+
+.progress-number{
+font-family:'Space Grotesk',sans-serif;
+font-size:35px;
+color:var(--lime);
+}
+
+.progress-card p{
+color:var(--muted);
+font-size:12px;
+margin-top:5px;
+}
+
+#profilePanel label{
+display:block;
+font-size:13px;
+margin:15px 0 8px;
+color:var(--white);
+}
+
+#profilePanel input,#profilePanel select{
+width:100%;
+background:var(--input-bg);
+border:1px solid var(--border);
+border-radius:10px;
+padding:14px;
+color:var(--white);
+font-size:14px;
+outline:none;
+margin-bottom:8px;
+}
+
+#profilePanel .primary-button{
+width:100%;
+margin-top:15px;
+}
+
+.note-input{
+width:100%;
+min-height:130px;
+resize:vertical;
+background:var(--input-bg);
+border:1px solid var(--border);
+border-radius:12px;
+padding:14px;
+color:var(--white);
+font-size:14px;
+outline:none;
+margin-bottom:12px;
+}
+
+.note-input:focus{border-color:var(--lime)}
+
+.primary-button{
+background:var(--lime);
+color:#101a12;
+border:none;
+border-radius:10px;
+padding:12px 18px;
+font-weight:800;
+}
+
+.notes-list{margin-top:20px}
+
+.calculator{
+background:var(--calc-bg);
+border:1px solid var(--border);
+padding:15px;
+border-radius:15px;
+}
+
+.calc-display{
+background:var(--calc-display);
+border-radius:10px;
+padding:18px 12px;
+margin-bottom:14px;
+text-align:right;
+overflow-wrap:anywhere;
+}
+
+.calc-expression{
+color:var(--muted);
+font-size:13px;
+min-height:18px;
+}
+
+.calc-result{
+font-size:30px;
+font-family:'Space Grotesk',sans-serif;
+margin-top:5px;
+}
+
+.calc-grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:9px;
+}
+
+.calc-grid button{
+border:1px solid var(--border);
+border-radius:10px;
+padding:16px 5px;
+background:var(--item-bg);
+color:var(--white);
+font-size:17px;
+font-weight:700;
+}
+
+.calc-grid button.operator{
+background:var(--item-bg);
+color:var(--lime);
+}
+
+.calc-grid button.equal{
+background:var(--lime);
+color:#101a12;
+}
+
+.calc-grid button.clear{
+background:var(--danger-bg);
+color:var(--danger-text);
+}
+
+/* SETTINGS */
+
+.settings-group{margin-bottom:25px}
+
+.settings-group h3{
+font-family:'Space Grotesk',sans-serif;
+font-size:16px;
+margin-bottom:12px;
+}
+
+.settings-row{
+background:var(--item-bg);
+border:1px solid var(--border);
+border-radius:12px;
+padding:14px;
+margin-bottom:9px;
+}
+
+.settings-row-title{
+font-size:14px;
+font-weight:700;
+margin-bottom:5px;
+}
+
+.settings-row-description{
+color:var(--muted);
+font-size:11px;
+line-height:1.5;
+margin-bottom:10px;
+}
+
+.theme-options{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:8px;
+}
+
+.theme-button{
+background:var(--input-bg);
+color:var(--white);
+border:1px solid var(--border);
+border-radius:10px;
+padding:13px 5px;
+font-size:12px;
+font-weight:700;
+}
+
+.theme-button.selected{
+border:2px solid var(--lime);
+color:var(--lime);
+}
+
+.setting-toggle{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:12px;
+}
+
+.setting-toggle input{
+width:20px;
+height:20px;
+accent-color:var(--lime);
+flex-shrink:0;
+}
+
+.setting-action{
+width:100%;
+padding:12px;
+border-radius:10px;
+background:var(--input-bg);
+color:var(--white);
+border:1px solid var(--border);
+font-weight:700;
+text-align:left;
+}
+
+.setting-action.danger{
+color:var(--danger-text);
+border-color:var(--danger-text);
+}
+
+.settings-status{
+color:var(--lime);
+font-size:12px;
+margin-top:10px;
+min-height:16px;
+}
+
+.about-card{
+background:var(--item-bg);
+border:1px solid var(--border);
+padding:16px;
+border-radius:12px;
+margin-bottom:10px;
+}
+
+.about-card h4{
+margin-bottom:7px;
+font-size:14px;
+}
+
+.about-card p{
+font-size:12px;
+color:var(--muted);
+line-height:1.6;
+}
+
+/* SNAP & QUIZ */
+
+.snap-panel-intro{
+background:linear-gradient(130deg,#202b45,#17243a);
+border:1px solid #40516d;
+border-radius:14px;
+padding:15px;
+margin-bottom:16px;
+}
+
+.snap-panel-intro strong{
+display:block;
+margin-bottom:6px;
+}
+
+.snap-panel-intro p{
+font-size:12px;
+color:var(--muted);
+line-height:1.6;
+}
+
+.upload-zone{
+border:1.5px dashed var(--lime);
+border-radius:14px;
+padding:22px 14px;
+text-align:center;
+background:var(--input-bg);
+margin-bottom:15px;
+}
+
+.upload-zone .upload-icon{
+font-size:32px;
+margin-bottom:8px;
+}
+
+.upload-zone h3{
+font-size:15px;
+margin-bottom:6px;
+}
+
+.upload-zone p{
+font-size:12px;
+color:var(--muted);
+line-height:1.5;
+margin-bottom:13px;
+}
+
+.upload-zone input{display:none}
+
+.upload-label{
+display:inline-block;
+background:var(--lime);
+color:#101a12;
+border-radius:9px;
+padding:11px 15px;
+font-size:13px;
+font-weight:800;
+cursor:pointer;
+}
+
+.image-preview-wrap{
+display:none;
+margin:12px 0 16px;
+position:relative;
+}
+
+.image-preview-wrap.show{display:block}
+
+.image-preview{
+display:block;
+width:100%;
+max-height:340px;
+object-fit:contain;
+background:#050a13;
+border-radius:12px;
+border:1px solid var(--border);
+}
+
+.remove-image{
+margin-top:9px;
+background:var(--danger-bg);
+color:var(--danger-text);
+border:1px solid var(--border);
+padding:9px 12px;
+border-radius:8px;
+font-size:12px;
+}
+
+.quiz-settings{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+margin:14px 0;
+}
+
+.quiz-field label{
+display:block;
+font-size:12px;
+color:var(--muted);
+margin-bottom:7px;
+}
+
+.quiz-field select{
+width:100%;
+background:var(--input-bg);
+border:1px solid var(--border);
+border-radius:9px;
+padding:12px;
+color:var(--white);
+font-size:13px;
+}
+
+.snap-status{
+font-size:12px;
+line-height:1.6;
+margin:12px 0;
+padding:12px;
+border-radius:10px;
+background:var(--item-bg);
+color:var(--muted);
+}
+
+.snap-status.error{color:var(--danger-text)}
+.snap-status.success{color:var(--lime)}
+
+.snap-generate{
+width:100%;
+margin-top:4px;
+}
+
+.quiz-question{
+background:var(--item-bg);
+border:1px solid var(--border);
+padding:15px;
+border-radius:12px;
+margin:12px 0;
+}
+
+.quiz-question h3{
+font-size:14px;
+line-height:1.5;
+margin-bottom:12px;
+}
+
+.quiz-option{
+display:flex;
+align-items:flex-start;
+gap:9px;
+padding:10px;
+border:1px solid var(--border);
+border-radius:9px;
+margin:8px 0;
+font-size:13px;
+line-height:1.5;
+}
+
+.quiz-option input{
+margin-top:3px;
+accent-color:var(--lime);
+}
+
+.quiz-question textarea{
+width:100%;
+min-height:75px;
+background:var(--input-bg);
+border:1px solid var(--border);
+border-radius:9px;
+padding:11px;
+color:var(--white);
+resize:vertical;
+}
+
+.quiz-result-score{
+font-family:'Space Grotesk',sans-serif;
+font-size:34px;
+color:var(--lime);
+margin:10px 0;
+}
+
+.quiz-review-item{
+padding:13px;
+background:var(--item-bg);
+border:1px solid var(--border);
+border-radius:10px;
+margin:10px 0;
+font-size:13px;
+line-height:1.6;
+}
+
+.quiz-history-item{
+display:flex;
+justify-content:space-between;
+gap:10px;
+padding:12px;
+background:var(--item-bg);
+border:1px solid var(--border);
+border-radius:10px;
+font-size:12px;
+}
+
+.quiz-history-item strong{
+display:block;
+margin-bottom:4px;
+}
+
+.undo-toast{
+position:fixed;
+left:50%;
+bottom:82px;
+transform:translate(-50%,15px);
+width:calc(100% - 32px);
+max-width:500px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:12px;
+padding:14px 16px;
+background:var(--item-bg);
+border:1px solid var(--border);
+border-radius:14px;
+color:var(--white);
+box-shadow:0 10px 30px rgba(0,0,0,.25);
+opacity:0;
+visibility:hidden;
+pointer-events:none;
+transition:.2s;
+z-index:30;
+}
+
+.undo-toast.show{
+opacity:1;
+visibility:visible;
+pointer-events:auto;
+transform:translate(-50%,0);
+}
+
+.undo-toast button{
+background:var(--lime);
+color:#101a12;
+border:none;
+border-radius:8px;
+padding:9px 13px;
+font-weight:800;
+flex-shrink:0;
+}
+
+footer{
+position:fixed;
+bottom:0;
+left:0;
+width:100%;
+background:var(--footer-bg);
+border-top:1px solid var(--border);
+display:flex;
+justify-content:space-around;
+padding:15px 5px;
+z-index:10;
+}
+
+footer button{
+background:none;
+border:none;
+color:var(--muted);
+font-size:11px;
+}
+
+footer button.active{
+color:var(--lime);
+font-weight:800;
+}
+
+@media(max-width:360px){
+.subject-form,.topic-form{flex-wrap:wrap}
+.subject-form button,.topic-form button{min-height:44px}
+.calc-grid button{padding:14px 4px}
+.theme-options{grid-template-columns:1fr}
+.quiz-settings{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+<div class="logo">zuno.</div>
+<button class="profile" type="button" onclick="openProfile()">
+👤 <span id="profileName">Student</span>
+</button>
+</header>
+
+<section class="welcome">
+<small>Your learning space</small>
+<h1 id="welcomeTitle">Hello, Student 👋</h1>
+<p>Every topic you understand is progress.</p>
+</section>
+
+<!-- PROFILE -->
+
+<section class="panel" id="profilePanel">
+<div class="panel-heading">
+<h2>👤 Your Profile</h2>
+<button class="back-button" onclick="closeProfile()">Close</button>
+</div>
+
+<p class="panel-description">
+Tell ZUNO a little about yourself so we can personalise your learning space.
+</p>
+
+<form id="profileForm">
+
+<label for="profileNameInput">Your name</label>
+<input type="text" id="profileNameInput" placeholder="Enter your name" maxlength="40" required>
+
+<label for="profileClassInput">Your class</label>
+<select id="profileClassInput" required>
+<option value="">Select your class</option>
+<option>JSS1</option>
+<option>JSS2</option>
+<option>JSS3</option>
+<option>SS1</option>
+<option>SS2</option>
+<option>SS3</option>
+</select>
+
+<button class="primary-button" type="submit">Save Profile</button>
+</form>
+</section>
+
+<!-- STREAK -->
+
+<section class="streak">
+<h3>🔥 Your learning streak</h3>
+<p id="streakCount">0-day streak. Start learning today!</p>
+<p id="longestStreak">🏆 Longest streak: 0 days</p>
+</section>
+
+<!-- SUBJECTS -->
+
+<section class="section" id="subjectsSection">
+
+<div class="section-heading">
+<h2>My Subjects</h2>
+<span id="subjectCount">0 subjects</span>
+</div>
+
+<form class="subject-form" id="subjectForm">
+<input type="text" id="subjectInput" placeholder="Enter a subject..." maxlength="40" autocomplete="off" required>
+<button type="submit">+ Add</button>
+</form>
+
+<div class="subject-grid" id="subjectGrid"></div>
+
+<div class="panel" id="subjectPanel">
+<div class="panel-heading">
+<h2 id="selectedSubjectName">Subject</h2>
+<button class="back-button" onclick="closeSubject()">← Back</button>
+</div>
+
+<p class="panel-description">Add the topics you want to learn in this subject.</p>
+
+<form class="topic-form" id="topicForm">
+<input type="text" id="topicInput" placeholder="Enter a topic..." maxlength="70" autocomplete="off" required>
+<button type="submit">+ Add</button>
+</form>
+
+<div class="item-list" id="topicList"></div>
+</div>
+
+</section>
+
+<!-- STUDY TOOLS -->
+
+<section class="section">
+
+<div class="section-heading">
+<h2>Study Tools</h2>
+<span>Keep learning</span>
+</div>
+
+<div class="tools-grid">
+
+<div class="tool-card" onclick="openNotes()">
+<div class="icon">📝</div>
+<h3>My Notes</h3>
+<p>Write and save your study notes.</p>
+</div>
+
+<div class="tool-card" onclick="openSnapQuiz()">
+<div class="icon">📸</div>
+<h3>Snap & Quiz</h3>
+<p>Upload notes and prepare for a quiz.</p>
+</div>
+
+<div class="tool-card" onclick="openCalculator()">
+<div class="icon">🧮</div>
+<h3>Calculator</h3>
+<p>Work through your calculations.</p>
+</div>
+
+<div class="tool-card" onclick="showProgress()">
+<div class="icon">📊</div>
+<h3>My Progress</h3>
+<p>See how much you have learned.</p>
+</div>
+
+</div>
+</section>
+
+<!-- AI TUTOR -->
+
+<section class="ai-card">
+<span class="tag">YOUR AI STUDY PARTNER</span>
+<h2>Meet your AI Tutor</h2>
+<p>Get help understanding difficult topics, asking questions and improving your learning.</p>
+<button onclick="openAITutor()">Explore AI Tutor →</button>
+</section>
+
+<!-- NOTES -->
+
+<section class="panel" id="notesPanel">
+
+<div class="panel-heading">
+<h2>📝 My Notes</h2>
+<button class="back-button" onclick="closeNotes()">← Back</button>
+</div>
+
+<p class="panel-description">Write down what you have learned. Your notes are saved on this device.</p>
+
+<textarea class="note-input" id="noteInput" placeholder="Write your notes here..."></textarea>
+
+<button class="primary-button" onclick="saveNote()">Save Note</button>
+
+<div class="notes-list item-list" id="notesList"></div>
+
+</section>
+
+<!-- CALCULATOR -->
+
+<section class="panel" id="calculatorPanel">
+
+<div class="panel-heading">
+<h2>🧮 Calculator</h2>
+<button class="back-button" onclick="closeCalculator()">← Back</button>
+</div>
+
+<div class="calculator">
+
+<div class="calc-display">
+<div class="calc-expression" id="calcExpression"></div>
+<div class="calc-result" id="calcResult">0</div>
+</div>
+
+<div class="calc-grid">
+
+<button class="clear" onclick="clearCalculator()">AC</button>
+<button onclick="calculatorInput('(')">(</button>
+<button onclick="calculatorInput(')')">)</button>
+<button class="operator" onclick="calculatorInput('/')">÷</button>
+
+<button onclick="calculatorInput('7')">7</button>
+<button onclick="calculatorInput('8')">8</button>
+<button onclick="calculatorInput('9')">9</button>
+<button class="operator" onclick="calculatorInput('*')">×</button>
+
+<button onclick="calculatorInput('4')">4</button>
+<button onclick="calculatorInput('5')">5</button>
+<button onclick="calculatorInput('6')">6</button>
+<button class="operator" onclick="calculatorInput('-')">−</button>
+
+<button onclick="calculatorInput('1')">1</button>
+<button onclick="calculatorInput('2')">2</button>
+<button onclick="calculatorInput('3')">3</button>
+<button class="operator" onclick="calculatorInput('+')">+</button>
+
+<button onclick="calculatorInput('0')">0</button>
+<button onclick="calculatorInput('.')">.</button>
+<button onclick="deleteCalculatorInput()">⌫</button>
+<button class="equal" onclick="calculateResult()">=</button>
+
+</div>
+</div>
+</section>
+
+<!-- PROGRESS -->
+
+<section class="panel" id="progressPanel">
+
+<div class="panel-heading">
+<h2>📊 My Progress</h2>
+<button class="back-button" onclick="closeProgress()">← Back</button>
+</div>
+
+<div class="progress-card">
+<h3>Topics completed</h3>
+<div class="progress-number" id="completedTopics">0</div>
+<p id="progressDescription">Complete topics to start tracking your progress.</p>
+</div>
+
+<div class="progress-card" style="margin-top:12px">
+<h3>Total subjects</h3>
+<div class="progress-number" id="totalSubjects">0</div>
+<p>Your subjects in ZUNO.</p>
+</div>
+
+<div class="progress-card" style="margin-top:12px">
+<h3>Quizzes completed</h3>
+<div class="progress-number" id="totalQuizzes">0</div>
+<p>Your saved Snap & Quiz results.</p>
+</div>
+
+</section>
+
+<!-- SNAP & QUIZ -->
+
+<section class="panel" id="snapQuizPanel">
+
+<div class="panel-heading">
+<h2>📸 Snap & Quiz</h2>
+<button class="back-button" onclick="closeSnapQuiz()">← Back</button>
+</div>
+
+<div class="snap-panel-intro">
+<strong>Turn your notes into a quiz.</strong>
+<p>Take a photo of your handwritten or printed notes, or upload an existing image. AI note-reading will become available when ZUNO's AI service is connected.</p>
+</div>
+
+<div class="upload-zone">
+
+<div class="upload-icon">📷</div>
+
+<h3>Upload your study notes</h3>
+
+<p>Take a picture or choose an image from your gallery.</p>
+
+<label class="upload-label" for="snapImageInput">
+Choose or take photo
+</label>
+
+<!-- No capture attribute: allows photo library selection -->
+
+<input type="file"
+id="snapImageInput"
+accept="image/*"
+onchange="previewSnapImage(event)">
+
+</div>
+
+<div class="image-preview-wrap" id="imagePreviewWrap">
+
+<img class="image-preview" id="imagePreview" alt="Your uploaded study notes">
+
+<button class="remove-image" onclick="removeSnapImage()">Remove image</button>
+
+</div>
+
+<div class="quiz-settings">
+
+<div class="quiz-field">
+<label for="quizDifficulty">Difficulty</label>
+<select id="quizDifficulty">
+<option value="easy">Easy</option>
+<option value="medium" selected>Medium</option>
+<option value="hard">Hard</option>
+</select>
+</div>
+
+<div class="quiz-field">
+<label for="quizQuestionCount">Number of questions</label>
+<select id="quizQuestionCount">
+<option value="5">5 questions</option>
+<option value="10" selected>10 questions</option>
+<option value="15">15 questions</option>
+<option value="20">20 questions</option>
+</select>
+</div>
+
+</div>
+
+<div class="snap-status" id="snapStatus">
+Upload a clear image of your notes to get started.
+</div>
+
+<button class="primary-button snap-generate" onclick="generateSnapQuiz()">
+Generate Quiz →
+</button>
+
+<div id="snapQuizContent"></div>
+
+</section>
+
+</div>
+
+<!-- UNDO -->
+
+<div class="undo-toast" id="undoToast">
+<span id="undoMessage">Item deleted.</span>
+<button onclick="undoDelete()">UNDO</button>
+</div>
+
+<!-- NAVIGATION -->
+
+<footer>
+<button class="active" id="navHome" onclick="showHome()">⌂<br>Home</button>
+<button id="navSubjects" onclick="showSubjects()">▣<br>Subjects</button>
+<button id="navCalculator" onclick="openCalculator()">＋<br>Calculator</button>
+<button id="navProgress" onclick="showProgress()">▤<br>Progress</button>
+<button id="navSettings" onclick="openSettings()">⚙<br>Settings</button>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+
+const SUPABASE_URL = "https://noznhgcyvfnacbvgmrcc.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_oE2ghYafo8jTigi89oa2SQ_qAoUIki_";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+);
+
+// ------------------------------
+// DATA STORAGE
+// ------------------------------
+
+function getSubjects(){
+try{
+const saved=JSON.parse(localStorage.getItem("zunoSubjects")||"[]");
+
+if(!Array.isArray(saved))return [];
+
+return saved.map(function(subject){
+
+if(typeof subject==="string"){
+return{name:subject,topics:[]};
+}
+
+if(!subject||typeof subject!=="object")return null;
+
+return{
+name:subject.name||"Untitled subject",
+topics:Array.isArray(subject.topics)?subject.topics:[]
+};
+
+}).filter(Boolean);
+
+}catch(error){
+return [];
+}
+}
+
+function saveSubjects(subjects){
+localStorage.setItem("zunoSubjects",JSON.stringify(subjects));
+}
+
+function getNotes(){
+try{
+const notes=JSON.parse(localStorage.getItem("zunoNotes")||"[]");
+return Array.isArray(notes)?notes:[];
+}catch(error){
+return [];
+}
+}
+
+function saveNotes(notes){
+localStorage.setItem("zunoNotes",JSON.stringify(notes));
+}
+
+function getProfile(){
+try{
+return JSON.parse(localStorage.getItem("zunoProfile")||"{}");
+}catch(error){
+return {};
+}
+}
+
+// ------------------------------
+// PROFILE
+// ------------------------------
+
+function displayProfile(){
+
+const profile=getProfile();
+const name=profile.name||"Student";
+
+document.getElementById("profileName").textContent=name;
+document.getElementById("welcomeTitle").textContent="Hello, "+name+" 👋";
+
+document.getElementById("profileNameInput").value=profile.name||"";
+document.getElementById("profileClassInput").value=profile.studentClass||"";
+}
+
+function openProfile(){
+hidePanels();
+document.getElementById("profilePanel").classList.add("show");
+document.getElementById("profilePanel").scrollIntoView({behavior:"smooth"});
+}
+
+function closeProfile(){
+document.getElementById("profilePanel").classList.remove("show");
+}
+
+document.getElementById("profileForm").addEventListener("submit",function(event){
+
+event.preventDefault();
+
+const name=document.getElementById("profileNameInput").value.trim();
+const studentClass=document.getElementById("profileClassInput").value;
+
+if(!name||!studentClass){
+alert("Please enter your name and class.");
+return;
+}
+
+localStorage.setItem("zunoProfile",JSON.stringify({
+name:name,
+studentClass:studentClass
+}));
+
+displayProfile();
+closeProfile();
+});
+
+// ------------------------------
+// SUBJECTS
+// ------------------------------
+
+let selectedSubjectIndex=null;
+
+function displaySubjects(){
+
+const subjects=getSubjects();
+const grid=document.getElementById("subjectGrid");
+
+document.getElementById("subjectCount").textContent=
+subjects.length+(subjects.length===1?" subject":" subjects");
+
+if(subjects.length===0){
+
+grid.innerHTML=`
+<div class="empty-state">
+<div class="icon">📚</div>
+<h3>No subjects yet</h3>
+<p>Add your first subject above to begin building your learning space.</p>
+</div>`;
+
+return;
+}
+
+grid.innerHTML="";
+
+subjects.forEach(function(subject,index){
+
+const card=document.createElement("div");
+card.className="subject-card";
+
+const title=document.createElement("h3");
+title.textContent=subject.name;
+
+const count=document.createElement("p");
+count.textContent=subject.topics.length+" topics";
+
+const actions=document.createElement("div");
+actions.className="card-actions";
+
+const openButton=document.createElement("button");
+openButton.className="open-button";
+openButton.textContent="Open";
+openButton.onclick=function(){
+openSubject(index);
+};
+
+const deleteButton=document.createElement("button");
+deleteButton.className="delete-button";
+deleteButton.textContent="Delete";
+deleteButton.onclick=function(){
+deleteSubject(index);
+};
+
+actions.append(openButton,deleteButton);
+card.append(title,count,actions);
+grid.appendChild(card);
+
+});
+}
+
+document.getElementById("subjectForm").addEventListener("submit",function(event){
+
+event.preventDefault();
+
+const input=document.getElementById("subjectInput");
+const name=input.value.trim();
+
+if(!name)return;
+
+const subjects=getSubjects();
+
+if(subjects.some(subject=>subject.name.toLowerCase()===name.toLowerCase())){
+alert("That subject already exists.");
+return;
+}
+
+subjects.push({name:name,topics:[]});
+
+saveSubjects(subjects);
+
+input.value="";
+
+displaySubjects();
+updateProgress();
+});
+
+function openSubject(index){
+
+hidePanels();
+
+selectedSubjectIndex=index;
+
+const subjects=getSubjects();
+
+if(!subjects[index])return;
+
+document.getElementById("selectedSubjectName").textContent=subjects[index].name;
+
+document.getElementById("subjectPanel").classList.add("show");
+
+displayTopics();
+
+document.getElementById("subjectPanel").scrollIntoView({behavior:"smooth"});
+}
+
+function closeSubject(){
+document.getElementById("subjectPanel").classList.remove("show");
+selectedSubjectIndex=null;
+}
+
+function displayTopics(){
+
+const subjects=getSubjects();
+const list=document.getElementById("topicList");
+
+if(selectedSubjectIndex===null||!subjects[selectedSubjectIndex])return;
+
+const topics=subjects[selectedSubjectIndex].topics;
+
+list.innerHTML="";
+
+if(topics.length===0){
+list.innerHTML='<div class="empty-message">No topics added yet. Add your first topic above.</div>';
+return;
+}
+
+topics.forEach(function(topic,index){
+
+const item=document.createElement("div");
+item.className="list-item";
+
+const name=document.createElement("span");
+name.textContent=topic.name||topic;
+
+if(topic.completed)name.classList.add("completed");
+
+const actions=document.createElement("div");
+
+const completeButton=document.createElement("button");
+completeButton.className="topic-complete"+(topic.completed?" done":"");
+completeButton.textContent=topic.completed?"Completed ✓":"Complete";
+
+completeButton.onclick=function(){
+toggleTopic(index);
+};
+
+const deleteButton=document.createElement("button");
+deleteButton.className="delete-item";
+deleteButton.textContent="Delete";
+
+deleteButton.onclick=function(){
+deleteTopic(index);
+};
+
+actions.append(completeButton,deleteButton);
+
+item.append(name,actions);
+
+list.appendChild(item);
+
+});
+}
+
+document.getElementById("topicForm").addEventListener("submit",function(event){
+
+event.preventDefault();
+
+const input=document.getElementById("topicInput");
+const name=input.value.trim();
+
+if(!name||selectedSubjectIndex===null)return;
+
+const subjects=getSubjects();
+
+if(!subjects[selectedSubjectIndex])return;
+
+subjects[selectedSubjectIndex].topics.push({
+name:name,
+completed:false
+});
+
+saveSubjects(subjects);
+
+input.value="";
+
+displayTopics();
+displaySubjects();
+updateProgress();
+});
+
+// ------------------------------
+// DELETE AND UNDO
+// ------------------------------
+
+let undoAction=null;
+let undoTimer=null;
+
+function showUndo(message,action){
+
+undoAction=action;
+
+document.getElementById("undoMessage").textContent=message;
+document.getElementById("undoToast").classList.add("show");
+
+clearTimeout(undoTimer);
+
+undoTimer=setTimeout(function(){
+
+document.getElementById("undoToast").classList.remove("show");
+undoAction=null;
+
+},6000);
+}
+
+function undoDelete(){
+
+if(!undoAction)return;
+
+undoAction();
+
+undoAction=null;
+
+clearTimeout(undoTimer);
+
+document.getElementById("undoToast").classList.remove("show");
+
+displaySubjects();
+updateProgress();
+
+if(selectedSubjectIndex!==null)displayTopics();
+
+displayNotes();
+}
+
+function deleteSubject(index){
+
+const subjects=getSubjects();
+
+const deleted=subjects.splice(index,1)[0];
+
+saveSubjects(subjects);
+
+if(selectedSubjectIndex===index)closeSubject();
+
+showUndo("Subject deleted.",function(){
+
+const current=getSubjects();
+current.splice(index,0,deleted);
+saveSubjects(current);
+
+});
+
+displaySubjects();
+updateProgress();
+}
+
+function deleteTopic(index){
+
+const subjects=getSubjects();
+
+if(!subjects[selectedSubjectIndex])return;
+
+const deleted=subjects[selectedSubjectIndex].topics.splice(index,1)[0];
+
+saveSubjects(subjects);
+
+showUndo("Topic deleted.",function(){
+
+const current=getSubjects();
+
+if(!current[selectedSubjectIndex])return;
+
+current[selectedSubjectIndex].topics.splice(index,0,deleted);
+
+saveSubjects(current);
+
+});
+
+displayTopics();
+displaySubjects();
+updateProgress();
+}
+
+function toggleTopic(index){
+
+const subjects=getSubjects();
+
+if(!subjects[selectedSubjectIndex])return;
+
+const topic=subjects[selectedSubjectIndex].topics[index];
+
+if(typeof topic==="string"){
+
+subjects[selectedSubjectIndex].topics[index]={
+name:topic,
+completed:true
+};
+
+}else{
+
+topic.completed=!topic.completed;
+
+}
+
+saveSubjects(subjects);
+
+if(subjects[selectedSubjectIndex].topics[index].completed){
+recordStudyDay();
+}
+
+displayTopics();
+displaySubjects();
+updateProgress();
+}
+
+// ------------------------------
+// PROGRESS
+// ------------------------------
+
+function updateProgress(){
+
+const subjects=getSubjects();
+
+let completed=0;
+
+subjects.forEach(function(subject){
+
+subject.topics.forEach(function(topic){
+
+if(topic&&typeof topic==="object"&&topic.completed){
+completed++;
+}
+
+});
+
+});
+
+document.getElementById("completedTopics").textContent=completed;
+document.getElementById("totalSubjects").textContent=subjects.length;
+
+document.getElementById("progressDescription").textContent=
+completed===0
+?"Complete topics to start tracking your progress."
+:"You have completed "+completed+" topics. Keep learning!";
+
+let history=[];
+
+try{
+history=JSON.parse(localStorage.getItem("zunoQuizHistory")||"[]");
+}catch(error){}
+
+document.getElementById("totalQuizzes").textContent=
+Array.isArray(history)?history.length:0;
+}
+
+// ------------------------------
+// LEARNING STREAK
+// ------------------------------
+
+function getTodayDate(){
+
+const date=new Date();
+
+const year=date.getFullYear();
+const month=String(date.getMonth()+1).padStart(2,"0");
+const day=String(date.getDate()).padStart(2,"0");
+
+return year+"-"+month+"-"+day;
+}
+
+function getStudyDates(){
+
+try{
+return JSON.parse(localStorage.getItem("zunoStudyDates")||"[]");
+}catch(error){
+return [];
+}
+}
+
+function recordStudyDay(){
+
+const dates=getStudyDates();
+const today=getTodayDate();
+
+if(!dates.includes(today)){
+dates.push(today);
+localStorage.setItem("zunoStudyDates",JSON.stringify(dates));
+}
+
+displayStreak();
+}
+
+function getStreakInformation(){
+
+const dates=getStudyDates().sort();
+
+let current=0;
+let longest=0;
+let previous=null;
+
+dates.forEach(function(date){
+
+const currentDate=new Date(date+"T00:00:00");
+
+if(previous){
+
+const difference=Math.round(
+(currentDate-previous)/86400000
+);
+
+if(difference===1){
+current++;
+}else{
+current=1;
+}
+
+}else{
+current=1;
+}
+
+longest=Math.max(longest,current);
+previous=currentDate;
+
+});
+
+const today=getTodayDate();
+
+const yesterday=new Date();
+yesterday.setDate(yesterday.getDate()-1);
+
+const yesterdayString=
+yesterday.getFullYear()+"-"+
+String(yesterday.getMonth()+1).padStart(2,"0")+"-"+
+String(yesterday.getDate()).padStart(2,"0");
+
+if(!dates.includes(today)&&!dates.includes(yesterdayString)){
+current=0;
+}
+
+return{current:current,longest:longest};
+}
+
+function displayStreak(){
+
+const streak=getStreakInformation();
+
+document.getElementById("streakCount").textContent=
+streak.current+"-day streak. "+
+(streak.current?"Keep it going!":"Start learning today!");
+
+document.getElementById("longestStreak").textContent=
+"🏆 Longest streak: "+streak.longest+" days";
+}
+
+// ------------------------------
+// NOTES
+// ------------------------------
+
+function openNotes(){
+
+hidePanels();
+
+document.getElementById("notesPanel").classList.add("show");
+
+displayNotes();
+
+document.getElementById("notesPanel").scrollIntoView({behavior:"smooth"});
+}
+
+function closeNotes(){
+document.getElementById("notesPanel").classList.remove("show");
+}
+
+function saveNote(){
+
+const input=document.getElementById("noteInput");
+const text=input.value.trim();
+
+if(!text){
+alert("Write something before saving.");
+return;
+}
+
+const notes=getNotes();
+
+notes.push({
+text:text,
+date:new Date().toLocaleDateString()
+});
+
+saveNotes(notes);
+
+input.value="";
+
+displayNotes();
+recordStudyDay();
+}
+
+function displayNotes(){
+
+const notes=getNotes();
+const list=document.getElementById("notesList");
+
+list.innerHTML="";
+
+if(!notes.length){
+
+list.innerHTML='<div class="empty-message">You have no saved notes yet.</div>';
+
+return;
+}
+
+notes.forEach(function(note,index){
+
+const item=document.createElement("div");
+item.className="list-item";
+
+const content=document.createElement("span");
+
+content.textContent=
+(note.text||note)+"\n"+(note.date||"");
+
+const remove=document.createElement("button");
+
+remove.className="delete-item";
+remove.textContent="Delete";
+
+remove.onclick=function(){
+
+const current=getNotes();
+
+const deleted=current.splice(index,1)[0];
+
+saveNotes(current);
+
+displayNotes();
+
+showUndo("Note deleted.",function(){
+
+const restored=getNotes();
+
+restored.splice(index,0,deleted);
+
+saveNotes(restored);
+
+});
+
+};
+
+item.append(content,remove);
+
+list.appendChild(item);
+
+});
+}
+
+// ------------------------------
+// CALCULATOR
+// ------------------------------
+
+let calculatorExpression="";
+
+function calculatorInput(value){
+
+calculatorExpression+=value;
+
+document.getElementById("calcExpression").textContent=calculatorExpression;
+
+document.getElementById("calcResult").textContent=calculatorExpression;
+}
+
+function clearCalculator(){
+
+calculatorExpression="";
+
+document.getElementById("calcExpression").textContent="";
+document.getElementById("calcResult").textContent="0";
+}
+
+function deleteCalculatorInput(){
+
+calculatorExpression=calculatorExpression.slice(0,-1);
+
+document.getElementById("calcExpression").textContent=calculatorExpression;
+
+document.getElementById("calcResult").textContent=
+calculatorExpression||"0";
+}
+
+function calculateResult(){
+
+if(!/^[0-9+\-*/().\s]+$/.test(calculatorExpression)){
+alert("Invalid calculation.");
+return;
+}
+
+try{
+
+const result=Function(
+'"use strict"; return ('+calculatorExpression+')'
+)();
+
+if(!Number.isFinite(result))throw new Error("Invalid result");
+
+document.getElementById("calcExpression").textContent=
+calculatorExpression+" =";
+
+document.getElementById("calcResult").textContent=
+Number(result.toFixed(8));
+
+calculatorExpression=String(Number(result.toFixed(8)));
+
+}catch(error){
+
+alert("Please check your calculation.");
+
+}
+}
+
+function openCalculator(){
+
+hidePanels();
+
+document.getElementById("calculatorPanel").classList.add("show");
+
+setActiveNav("navCalculator");
+
+document.getElementById("calculatorPanel").scrollIntoView({behavior:"smooth"});
+}
+
+function closeCalculator(){
+document.getElementById("calculatorPanel").classList.remove("show");
+}
+
+// ------------------------------
+// SNAP & QUIZ
+// ------------------------------
+
+let snapImageSelected=false;
+let snapImageURL=null;
+
+function openSnapQuiz(){
+
+hidePanels();
+
+document.getElementById("snapQuizPanel").classList.add("show");
+
+document.getElementById("snapQuizPanel").scrollIntoView({behavior:"smooth"});
+}
+
+function closeSnapQuiz(){
+document.getElementById("snapQuizPanel").classList.remove("show");
+}
+
+function previewSnapImage(event){
+
+const file=event.target.files[0];
+
+if(!file)return;
+
+if(!file.type.startsWith("image/")){
+
+showSnapStatus("Please choose an image file.","error");
+
+return;
+}
+
+if(file.size>15*1024*1024){
+
+showSnapStatus("Please choose an image smaller than 15 MB.","error");
+
+event.target.value="";
+
+return;
+}
+
+const preview=document.getElementById("imagePreview");
+const wrap=document.getElementById("imagePreviewWrap");
+
+if(snapImageURL){
+URL.revokeObjectURL(snapImageURL);
+}
+
+snapImageURL=URL.createObjectURL(file);
+
+preview.src=snapImageURL;
+
+wrap.classList.add("show");
+
+snapImageSelected=true;
+
+showSnapStatus(
+"Image selected successfully. AI note-reading needs to be connected before a quiz can be generated.",
+"success"
+);
+}
+
+function removeSnapImage(){
+
+const input=document.getElementById("snapImageInput");
+
+input.value="";
+
+document.getElementById("imagePreview").removeAttribute("src");
+
+document.getElementById("imagePreviewWrap").classList.remove("show");
+
+if(snapImageURL){
+URL.revokeObjectURL(snapImageURL);
+snapImageURL=null;
+}
+
+snapImageSelected=false;
+
+showSnapStatus("Upload a clear image of your notes to get started.","");
+}
+
+function showSnapStatus(message,type){
+
+const status=document.getElementById("snapStatus");
+
+status.textContent=message;
+
+status.className="snap-status";
+
+if(type){
+status.classList.add(type);
+}
+
+}
+
+function generateSnapQuiz(){
+
+if(!snapImageSelected){
+
+showSnapStatus("Please upload a photo of your notes first.","error");
+
+return;
+}
+
+showSnapStatus(
+"Your image is ready. The AI vision and question-generation service has not been connected yet. ZUNO cannot read the notes or generate genuine questions until that service is connected.",
+"error"
+);
+
+}
+
+// ------------------------------
+// AI TUTOR
+// ------------------------------
+
+function openAITutor(){
+
+alert("The AI Tutor will become available when ZUNO's AI service is connected.");
+
+}
+
+// ------------------------------
+// NAVIGATION
+// ------------------------------
+
+function hidePanels(){
+
+document.querySelectorAll(".panel").forEach(function(panel){
+
+panel.classList.remove("show");
+
+});
+
+}
+
+function setActiveNav(id){
+
+document.querySelectorAll("footer button").forEach(function(button){
+
+button.classList.remove("active");
+
+});
+
+const button=document.getElementById(id);
+
+if(button){
+button.classList.add("active");
+}
+
+}
+
+function showHome(){
+
+hidePanels();
+
+setActiveNav("navHome");
+
+window.scrollTo({top:0,behavior:"smooth"});
+
+}
+
+function showSubjects(){
+
+hidePanels();
+
+setActiveNav("navSubjects");
+
+document.getElementById("subjectsSection").scrollIntoView({behavior:"smooth"});
+
+}
+
+function showProgress(){
+
+hidePanels();
+
+setActiveNav("navProgress");
+
+document.getElementById("progressPanel").classList.add("show");
+
+updateProgress();
+
+document.getElementById("progressPanel").scrollIntoView({behavior:"smooth"});
+
+}
+
+function closeProgress(){
+
+document.getElementById("progressPanel").classList.remove("show");
+
+}
+
+// ------------------------------
+// SETTINGS
+// ------------------------------
+
+function openSettings(){
+
+hidePanels();
+
+let panel=document.getElementById("settingsPanel");
+
+if(!panel){
+
+const container=document.querySelector(".container");
+
+container.insertAdjacentHTML("beforeend",`
+
+<section class="panel" id="settingsPanel">
+
+<div class="panel-heading">
+<h2>⚙️ Settings</h2>
+<button class="back-button" onclick="showHome()">← Back</button>
+</div>
+
+<p class="panel-description">
+Personalise your ZUNO learning experience.
+</p>
+
+<div class="settings-group">
+
+<h3>🎨 Appearance</h3>
+
+<div class="settings-row">
+
+<div class="settings-row-title">Theme</div>
+
+<div class="settings-row-description">
+Choose your preferred dashboard appearance.
+</div>
+
+<div class="theme-options">
+
+<button class="theme-button" id="themeSystem"
+onclick="changeZunoTheme('system')">
+System
+</button>
+
+<button class="theme-button" id="themeDark"
+onclick="changeZunoTheme('dark')">
+Dark
+</button>
+
+<button class="theme-button" id="themeLight"
+onclick="changeZunoTheme('light')">
+Light
+</button>
+
+</div>
+</div>
+</div>
+
+<div class="settings-group">
+
+<h3>🔔 Notifications</h3>
+
+<div class="settings-row">
+
+<div class="setting-toggle">
+<div>
+<div class="settings-row-title">Study reminders</div>
+<div class="settings-row-description">
+Preference for future study reminders.
+</div>
+</div>
+
+<input type="checkbox" id="studyReminder">
+</div>
+</div>
+
+<div class="settings-row">
+
+<div class="setting-toggle">
+<div>
+<div class="settings-row-title">Progress updates</div>
+<div class="settings-row-description">
+Preference for future progress notifications.
+</div>
+</div>
+
+<input type="checkbox" id="progressNotification">
+</div>
+</div>
+</div>
+
+<div class="settings-group">
+
+<h3>♿ Accessibility</h3>
+
+<div class="settings-row">
+<div class="setting-toggle">
+<div>
+<div class="settings-row-title">Large text</div>
+<div class="settings-row-description">Make text easier to read.</div>
+</div>
+<input type="checkbox" id="largeTextSetting"
+onchange="changeAccessibility()">
+</div>
+</div>
+
+<div class="settings-row">
+<div class="setting-toggle">
+<div>
+<div class="settings-row-title">High contrast</div>
+<div class="settings-row-description">Increase interface border contrast.</div>
+</div>
+<input type="checkbox" id="highContrastSetting"
+onchange="changeAccessibility()">
+</div>
+</div>
+
+<div class="settings-row">
+<div class="setting-toggle">
+<div>
+<div class="settings-row-title">Reduce motion</div>
+<div class="settings-row-description">Reduce animations and transitions.</div>
+</div>
+<input type="checkbox" id="reduceMotionSetting"
+onchange="changeAccessibility()">
+</div>
+</div>
+</div>
+
+<div class="settings-group">
+
+<h3>🔐 Data and Privacy</h3>
+
+<div class="settings-row">
+<div class="settings-row-title">Export your data</div>
+<div class="settings-row-description">
+Download your saved ZUNO dashboard information.
+</div>
+<button class="setting-action" onclick="exportZunoData()">
+↓ Export my data
+</button>
+</div>
+
+<div class="settings-row">
+<div class="settings-row-title">Reset dashboard</div>
+<div class="settings-row-description">
+Delete your saved profile, subjects, notes and progress.
+</div>
+<button class="setting-action danger" onclick="resetZunoData()">
+Reset all dashboard data
+</button>
+</div>
+</div>
+
+<div class="settings-group">
+
+<h3>💬 Feedback</h3>
+
+<div class="settings-row">
+<div class="settings-row-title">Help us improve ZUNO</div>
+<div class="settings-row-description">
+Tell us what you think about the platform.
+</div>
+
+<textarea class="note-input"
+id="zunoFeedback"
+placeholder="Write your feedback here..."
+style="min-height:100px;margin-top:10px"></textarea>
+
+<button class="primary-button" onclick="saveZunoFeedback()">
+Save feedback
+</button>
+
+<div class="settings-status" id="feedbackStatus"></div>
+</div>
+</div>
+
+<div class="settings-group">
+
+<h3>ℹ️ About ZUNO</h3>
+
+<div class="about-card">
+<h4>ZUNO Learning Platform</h4>
+<p>
+Learn smarter. Go further. Your personal space for studying,
+organising notes and tracking progress.
+</p>
+</div>
+
+</div>
+
+</section>
+
+`);
+
+panel=document.getElementById("settingsPanel");
+
+}
+
+loadSettingsValues();
+
+panel.classList.add("show");
+
+setActiveNav("navSettings");
+
+panel.scrollIntoView({behavior:"smooth",block:"start"});
+
+}
+
+// SETTINGS VALUES
+
+function loadSettingsValues(){
+
+const theme=localStorage.getItem("zunoTheme")||"system";
+
+document.getElementById("studyReminder").checked=
+localStorage.getItem("zunoStudyReminder")==="true";
+
+document.getElementById("progressNotification").checked=
+localStorage.getItem("zunoProgressNotification")==="true";
+
+document.getElementById("largeTextSetting").checked=
+localStorage.getItem("zunoLargeText")==="true";
+
+document.getElementById("highContrastSetting").checked=
+localStorage.getItem("zunoHighContrast")==="true";
+
+document.getElementById("reduceMotionSetting").checked=
+localStorage.getItem("zunoReduceMotion")==="true";
+
+document.getElementById("zunoFeedback").value=
+localStorage.getItem("zunoFeedback")||"";
+
+applyZunoTheme(theme);
+
+updateThemeButtons(theme);
+
+changeAccessibility();
+
+document.getElementById("studyReminder").onchange=function(){
+
+localStorage.setItem("zunoStudyReminder",this.checked);
+
+};
+
+document.getElementById("progressNotification").onchange=function(){
+
+localStorage.setItem("zunoProgressNotification",this.checked);
+
+};
+
+}
+
+// THEME
+
+function changeZunoTheme(theme){
+
+localStorage.setItem("zunoTheme",theme);
+
+applyZunoTheme(theme);
+
+updateThemeButtons(theme);
+
+}
+
+function applyZunoTheme(theme){
+
+document.body.classList.remove("light-mode");
+
+if(theme==="light"){
+
+document.body.classList.add("light-mode");
+
+}else if(theme==="system"){
+
+const prefersLight=window.matchMedia&&
+window.matchMedia("(prefers-color-scheme: light)").matches;
+
+if(prefersLight){
+document.body.classList.add("light-mode");
+}
+
+}
+
+}
+
+function updateThemeButtons(theme){
+
+const buttons={
+system:"themeSystem",
+dark:"themeDark",
+light:"themeLight"
+};
+
+Object.values(buttons).forEach(function(id){
+
+const button=document.getElementById(id);
+
+if(button){
+button.classList.remove("selected");
+}
+
+});
+
+const selected=document.getElementById(buttons[theme]);
+
+if(selected){
+selected.classList.add("selected");
+}
+
+}
+
+// ACCESSIBILITY
+
+function changeAccessibility(){
+
+const large=document.getElementById("largeTextSetting").checked;
+
+const contrast=document.getElementById("highContrastSetting").checked;
+
+const motion=document.getElementById("reduceMotionSetting").checked;
+
+localStorage.setItem("zunoLargeText",large);
+localStorage.setItem("zunoHighContrast",contrast);
+localStorage.setItem("zunoReduceMotion",motion);
+
+document.body.classList.toggle("large-text",large);
+
+document.body.classList.toggle("high-contrast",contrast);
+
+document.body.classList.toggle("reduce-motion",motion);
+
+}
+
+// EXPORT DATA
+
+function exportZunoData(){
+
+const data={};
+
+Object.keys(localStorage).forEach(function(key){
+
+if(key.startsWith("zuno")){
+
+data[key]=localStorage.getItem(key);
+
+}
+
+});
+
+const file=new Blob(
+[JSON.stringify(data,null,2)],
+{type:"application/json"}
+);
+
+const url=URL.createObjectURL(file);
+
+const link=document.createElement("a");
+
+link.href=url;
+link.download="zuno-data.json";
+
+document.body.appendChild(link);
+
+link.click();
+
+link.remove();
+
+setTimeout(function(){
+URL.revokeObjectURL(url);
+},1000);
+
+}
+
+// RESET DATA
+
+function resetZunoData(){
+
+const confirmed=confirm(
+"Are you sure? This will erase your saved ZUNO profile, subjects, notes and progress."
+);
+
+if(!confirmed)return;
+
+Object.keys(localStorage).forEach(function(key){
+
+if(key.startsWith("zuno")){
+localStorage.removeItem(key);
+}
+
+});
+
+location.reload();
+
+}
+
+// FEEDBACK
+
+function saveZunoFeedback(){
+
+const feedback=document.getElementById("zunoFeedback").value.trim();
+
+if(!feedback){
+
+alert("Please write your feedback first.");
+
+return;
+
+}
+
+localStorage.setItem("zunoFeedback",feedback);
+
+document.getElementById("feedbackStatus").textContent=
+"Feedback saved on this device.";
+
+}
+
+// ------------------------------
+// START DASHBOARD
+// ------------------------------
+
+function startDashboard(){
+
+displayProfile();
+
+displaySubjects();
+
+displayNotes();
+
+displayStreak();
+
+updateProgress();
+
+const theme=localStorage.getItem("zunoTheme")||"system";
+
+applyZunoTheme(theme);
+
+}
+
+async function protectDashboard(){
+  
+  const { data, error } = await supabaseClient.auth.getSession();
+  
+  if (error || !data.session) {
+    window.location.replace("login.html");
+    return;
+  }
+  
+  const user = data.session.user;
+  
+  const { data: profile, error: profileError } = await supabaseClient
+    .from("profiles")
+    .select("full_name, school_level, country")
+    .eq("id", user.id)
+    .maybeSingle();
+  
+  if (profile) {
+    localStorage.setItem("zunoProfile", JSON.stringify({
+      name: profile.full_name || user.email || "Student",
+      studentClass: profile.school_level || ""
+    }));
+  }
+  
+  startDashboard();
+  
+  document.body.style.visibility = "visible";
+}
+
+protectDashboard();
+
+</script>
+
+</body>
+</html>
